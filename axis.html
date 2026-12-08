@@ -351,10 +351,10 @@
                     </p>
 
                     <!-- Improved Status Strip -->
-                    <div class="glass-panel p-4 rounded-lg border-white/10 mb-2 font-mono flex flex-col md:flex-row gap-4 text-[11px]">
+                    <div class="glass-panel p-4 rounded-lg border-white/10 mb-2 font-mono grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 text-[11px]">
                         <div class="flex-1 border-l-2 border-cyan-accent pl-3">
                             <div class="text-gray-500 mb-1" data-i18n="hero.milestoneLabel">Current milestone</div>
-                            <div class="text-cyan-accent font-medium text-[12px]">v0.1.3 Developer Preview</div>
+                            <div class="text-cyan-accent font-medium text-[12px] leading-relaxed">v0.2.0-preview Developer Preview</div>
                         </div>
                         <div class="flex-1 border-l-2 border-gray-600 pl-3">
                             <div class="text-gray-500 mb-1" data-i18n="hero.suitableLabel">Suitable for</div>
@@ -1097,12 +1097,16 @@
                         <div class="flex items-center gap-3 bg-navy-800/50 p-2.5 rounded border border-white/5"><div class="w-5 h-5 rounded bg-navy-900 border border-white/20 flex items-center justify-center text-gray-400">3</div> <span class="text-gray-300" data-i18n="pilot.step3">Inspect decisions & evidence</span></div>
                         <div class="flex items-center gap-3 bg-navy-800/50 p-2.5 rounded border border-white/5"><div class="w-5 h-5 rounded bg-navy-900 border border-white/20 flex items-center justify-center text-gray-400">4</div> <span class="text-gray-300" data-i18n="pilot.step4">Review pilot limitations</span></div>
                     </div>
+                    <div class="rounded-lg border border-cyan-accent/20 bg-cyan-accent/5 p-4">
+                        <h3 class="font-mono text-[11px] text-cyan-accent mb-2" data-i18n="pilot.setupTitle">Setup / enforce mode</h3>
+                        <p class="text-xs text-gray-300 leading-relaxed" data-i18n-html="pilot.catalogNote">In enforce mode, <code class="font-mono text-gray-200 break-all">AXIS_PG_CATALOG_URL</code> is required (catalog-only account, <a href="https://github.com/VARUX-TECH-LAB/AXIS/blob/v0.2.0-preview/docs/operations/PG_CATALOG_ACCOUNT.md" class="text-cyan-accent underline underline-offset-4 focus-ring rounded break-all">docs/operations/PG_CATALOG_ACCOUNT.md</a>).</p>
+                    </div>
                 </div>
                 
                 <div class="flex-1 flex flex-col gap-5 reveal reveal-d1">
                     <div class="border-l-2 border-cyan-accent pl-5 py-1">
                         <h4 class="text-cyan-accent font-mono text-[10px] mb-1">CURRENT POSTURE</h4>
-                        <p class="text-xs text-gray-300 leading-relaxed" data-i18n="pilot.posture">AXIS v0.1.3 (developer preview, open source under AGPL-3.0) is suitable for controlled demos, local technical evaluation, architecture review and non-production pilot planning.</p>
+                        <p class="text-xs text-gray-300 leading-relaxed" data-i18n="pilot.posture">AXIS v0.2.0-preview (developer preview, open source under AGPL-3.0) is suitable for controlled demos, local technical evaluation, architecture review and non-production pilot planning.</p>
                     </div>
                     <div class="border-l-2 border-gray-600 pl-5 py-1">
                         <h4 class="text-gray-500 font-mono text-[10px] mb-1">NOT YET</h4>
@@ -1175,14 +1179,14 @@
                 <div class="mb-10 md:text-center max-w-2xl mx-auto reveal">
                     <h2 class="text-2xl font-medium text-white mb-2" data-i18n="lim.h2">Current limitations are part of the review.</h2>
                     <p class="text-sm text-gray-400 font-light" data-i18n="lim.sub">
-                        Security products lose trust when gaps are hidden. Evaluate AXIS v0.1.3 with clear boundaries.
+                        Security products lose trust when gaps are hidden. Evaluate AXIS v0.2.0-preview with clear boundaries.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 glass-panel p-6 rounded-xl border-white/5 max-w-5xl mx-auto reveal reveal-d1">
-                    <div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto reveal reveal-d1">
+                    <div class="glass-panel rounded-xl p-5 sm:p-6">
                         <h4 class="text-status-active font-mono text-[11px] mb-4 border-b border-status-active/20 pb-2" data-i18n="lim.impl">Implemented today</h4>
-                        <ul class="text-xs text-gray-300 space-y-2.5">
+                        <ul class="text-xs text-gray-300 space-y-2.5 leading-relaxed">
                             <li class="flex gap-2" data-i18n-html="lim.i1"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> Rust backend service with Axum API</li>
                             <li class="flex gap-2" data-i18n-html="lim.i2"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> PostgreSQL-focused SQL classification</li>
                             <li class="flex gap-2" data-i18n-html="lim.i3"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> Policy engine (ALLOW/BLOCK/APPROVAL)</li>
@@ -1194,11 +1198,15 @@
                             <li class="flex gap-2" data-i18n-html="lim.i9"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> Extended Query Protocol / ORM ground-truth compatibility verified end-to-end for Prisma (OID-less bind inference) and Hibernate + pgjdbc (explicit-OID binds, batch, savepoint/rollback), including positive and negative policy-enforcement controls with signed audit evidence</li>
                             <li class="flex gap-2" data-i18n-html="lim.i10"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> Read-only decision traceability with WAL-backed explanation of recorded decisions</li>
                             <li class="flex gap-2" data-i18n-html="lim.i11"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> Central structured error taxonomy with operator actions and safe Control Plane rendering</li>
+                            <li class="flex gap-2" data-i18n-html="lim.i12"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> PostgreSQL IR cutover: the final decision is the stricter of the legacy engine and IR.</li>
+                            <li class="flex gap-2" data-i18n-html="lim.i13"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> PostgreSQL catalog resolver: triggers, rules, RLS, FK cascade / inheritance closure, and function shadowing.</li>
+                            <li class="flex gap-2" data-i18n-html="lim.i14"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> Opaque function calls require approval by default; custom policies cannot bypass the IR approval floor.</li>
+                            <li class="flex gap-2" data-i18n-html="lim.i15"><i data-lucide="check" class="w-3.5 h-3.5 text-status-active shrink-0 mt-0.5"></i> Data-modifying CTE bypass fixed in v0.1.2-preview.</li>
                         </ul>
                     </div>
-                    <div>
-                        <h4 class="text-gray-500 font-mono text-[11px] mb-4 border-b border-white/10 pb-2" data-i18n="lim.notImpl">Not implemented yet</h4>
-                        <ul class="text-xs text-gray-400 space-y-2.5">
+                    <div class="glass-panel rounded-xl p-5 sm:p-6">
+                        <h4 class="text-status-warning font-mono text-[11px] mb-4 border-b border-status-warning/20 pb-2" data-i18n="lim.notImpl">Not yet / known limitations</h4>
+                        <ul class="text-xs text-gray-400 space-y-2.5 leading-relaxed">
                             <li class="flex gap-2" data-i18n-html="lim.n1"><i data-lucide="minus" class="w-3.5 h-3.5 text-gray-600 shrink-0 mt-0.5"></i> Full RBAC or SSO</li>
                             <li class="flex gap-2" data-i18n-html="lim.n2"><i data-lucide="minus" class="w-3.5 h-3.5 text-gray-600 shrink-0 mt-0.5"></i> Some protocol-edge compatibility gaps remain under active hardening: unknown portal/statement handling, SQLSTATE redaction on certain error codes, named-portal re-Bind semantics, and DECLARE CURSOR support</li>
                             <li class="flex gap-2" data-i18n-html="lim.n3"><i data-lucide="minus" class="w-3.5 h-3.5 text-gray-600 shrink-0 mt-0.5"></i> Distributed consensus coordination</li>
@@ -1206,6 +1214,9 @@
                             <li class="flex gap-2" data-i18n-html="lim.n5"><i data-lucide="minus" class="w-3.5 h-3.5 text-gray-600 shrink-0 mt-0.5"></i> Tamper-proof external audit ledger</li>
                             <li class="flex gap-2" data-i18n-html="lim.n6"><i data-lucide="minus" class="w-3.5 h-3.5 text-gray-600 shrink-0 mt-0.5"></i> Formal compliance mapping or certification</li>
                             <li class="flex gap-2" data-i18n-html="lim.n7"><i data-lucide="minus" class="w-3.5 h-3.5 text-gray-600 shrink-0 mt-0.5"></i> SaaS control plane</li>
+                            <li class="flex gap-2" data-i18n-html="lim.n8"><i data-lucide="minus" class="w-3.5 h-3.5 text-gray-600 shrink-0 mt-0.5"></i> Execute-time re-evaluation and the PostgreSQL upstream permit channel (8B-2) are not implemented yet.</li>
+                            <li class="flex gap-2" data-i18n-html="lim.n9"><i data-lucide="minus" class="w-3.5 h-3.5 text-gray-600 shrink-0 mt-0.5"></i> PgBouncer transaction pooling mode has not been verified.</li>
+                            <li class="flex gap-2" data-i18n-html="lim.n10"><i data-lucide="minus" class="w-3.5 h-3.5 text-gray-600 shrink-0 mt-0.5"></i> HTTP /query requires approval for unqualified relation names; per-connection search_path is not available yet.</li>
                         </ul>
                     </div>
                 </div>
@@ -1254,19 +1265,19 @@
                     <div class="text-[11px] font-mono text-gray-500 mb-5 tracking-wider" data-i18n="cta.snapshot">REVIEW SNAPSHOT</div>
 
                     <div class="space-y-3 font-mono text-[11px] sm:text-xs">
-                        <div class="flex justify-between border-b border-white/5 pb-3">
+                        <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-white/5 pb-3">
                             <span class="text-gray-500" data-i18n="cta.snap.current">Current</span>
-                            <span class="text-cyan-accent">v0.1.3 Developer Preview</span>
+                            <span class="text-cyan-accent">v0.2.0-preview Developer Preview</span>
                         </div>
-                        <div class="flex justify-between border-b border-white/5 pb-3">
+                        <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-white/5 pb-3">
                             <span class="text-gray-500" data-i18n="cta.snap.scope">Scope</span>
                             <span class="text-gray-300" data-i18n="cta.snap.scopeVal">PostgreSQL &amp; MySQL write-path</span>
                         </div>
-                        <div class="flex justify-between border-b border-white/5 pb-3">
+                        <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-white/5 pb-3">
                             <span class="text-gray-500" data-i18n="cta.snap.decisions">Decisions</span>
                             <span class="text-gray-300">ALLOW / BLOCK / APPROVAL</span>
                         </div>
-                        <div class="flex justify-between border-b border-white/5 pb-3">
+                        <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-white/5 pb-3">
                             <span class="text-gray-500" data-i18n="cta.snap.evidence">Evidence</span>
                             <span class="text-gray-300" data-i18n="cta.snap.evidenceVal">Durable audit trail</span>
                         </div>
@@ -1637,7 +1648,9 @@
         'pilot.step2': 'Yerel değerlendirme çalıştırın',
         'pilot.step3': 'Kararları ve kanıtı inceleyin',
         'pilot.step4': 'Pilot sınırlamalarını gözden geçirin',
-        'pilot.posture': 'AXIS v0.1.3 (developer preview, AGPL-3.0 açık kaynak); kontrollü demolar, yerel teknik değerlendirme, mimari inceleme ve üretim dışı pilot planlaması için uygundur.',
+        'pilot.setupTitle': 'Kurulum / enforce modu',
+        'pilot.catalogNote': 'Enforce modunda <code class="font-mono text-gray-200 break-all">AXIS_PG_CATALOG_URL</code> zorunludur (catalog-only hesap, <a href="https://github.com/VARUX-TECH-LAB/AXIS/blob/v0.2.0-preview/docs/operations/PG_CATALOG_ACCOUNT.md" class="text-cyan-accent underline underline-offset-4 focus-ring rounded break-all">docs/operations/PG_CATALOG_ACCOUNT.md</a>).',
+        'pilot.posture': 'AXIS v0.2.0-preview (developer preview, AGPL-3.0 açık kaynak); kontrollü demolar, yerel teknik değerlendirme, mimari inceleme ve üretim dışı pilot planlaması için uygundur.',
         'pilot.notYet': 'Henüz kurumsal üretime hazır dağıtık bir dağıtım ya da uyumluluk sertifikalı sürüm değildir.',
         'pilot.examplesTitle': 'Pilot Başarı Örnekleri:',
         'pilot.ex1': "Tehlikeli DELETE, PostgreSQL'den önce bloklandı.",
@@ -1664,7 +1677,7 @@
         'checklist.q7': 'Hangi operatör eylemleri özel bir denetim akışı gerektirir?',
         'checklist.q8': "Yazma-yolu enforcement'ı için kabul edilebilir gecikme bütçesi nedir?",
         'lim.h2': 'Mevcut sınırlamalar da incelemenin parçasıdır.',
-        'lim.sub': "Güvenlik ürünleri, boşluklar gizlendiğinde güven kaybeder. AXIS v0.1.3'ü net sınırlarla değerlendirin.",
+        'lim.sub': "Güvenlik ürünleri, boşluklar gizlendiğinde güven kaybeder. AXIS v0.2.0-preview sürümünü net sınırlarla değerlendirin.",
         'lim.impl': 'Bugün uygulandı',
         'lim.i1': "Axum API'li Rust backend servisi",
         'lim.i2': 'PostgreSQL odaklı SQL sınıflandırması',
@@ -1677,7 +1690,11 @@
         'lim.i9': "Extended Query Protocol / ORM ground-truth uyumluluğu, Prisma (OID'siz bind çıkarımı) ve Hibernate + pgjdbc (açık-OID bind'ler, batch, savepoint/rollback) için uçtan uca doğrulandı; imzalı denetim kanıtıyla pozitif ve negatif policy-enforcement kontrolleri dahil",
         'lim.i10': 'Kaydedilen kararların WAL destekli açıklamasıyla salt-okunur karar izlenebilirliği',
         'lim.i11': 'Operatör eylemleri ve güvenli Control Plane gösterimi içeren merkezi yapılandırılmış hata taksonomisi',
-        'lim.notImpl': 'Henüz uygulanmadı',
+        'lim.i12': 'PG IR kesmesi: nihai karar, eski motor ile IR kararından daha sıkı olanıdır.',
+        'lim.i13': 'PG katalog çözümleyici: trigger, rule, RLS, FK cascade / inheritance kapanışı ve fonksiyon gölgeleme.',
+        'lim.i14': 'Opak fonksiyon çağrıları varsayılan olarak onaya düşer; özel policy kuralları IR onay tabanını aşamaz.',
+        'lim.i15': 'Veri değiştiren CTE açığı v0.1.2-preview sürümünde düzeltildi.',
+        'lim.notImpl': 'Henüz yok / bilinen sınırlar',
         'lim.n1': 'Tam RBAC ya da SSO',
         'lim.n2': 'Bazı protokol-kenar uyumluluk boşlukları aktif sertleştirme altında: bilinmeyen portal/statement işleme, bazı hata kodlarında SQLSTATE redaksiyonu, adlandırılmış portal re-Bind semantiği ve DECLARE CURSOR desteği',
         'lim.n3': 'Dağıtık consensus koordinasyonu',
@@ -1685,6 +1702,9 @@
         'lim.n5': 'Kurcalamaya dayanıklı harici denetim defteri',
         'lim.n6': 'Resmî uyumluluk eşlemesi ya da sertifikasyonu',
         'lim.n7': 'SaaS control plane',
+        'lim.n8': 'Execute anında yeniden karar ve PG upstream permit kanalı (8B-2) henüz yok.',
+        'lim.n9': 'PgBouncer transaction pooling modu doğrulanmadı.',
+        'lim.n10': 'HTTP /query uç noktasında şema belirtilmeyen ilişki adları onaya düşer; bağlantı başına search_path henüz yok.',
         'lim.note': 'Bu bölüm, pilot görüşmelerinin pazarlama sisiyle değil mühendislik gerçeğiyle başlaması için bilinçli olarak açıktır.',
         'cta.kicker': 'VARUX AXIS / TEKNİK İNCELEME',
         'cta.h2': 'Üretim yazmaları umuda bağlı olmamalı.',
